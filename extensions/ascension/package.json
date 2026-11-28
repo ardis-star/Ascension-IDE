@@ -1,0 +1,266 @@
+{
+	"name": "ascension",
+	"displayName": "ASCENSION",
+	"description": "ASCENSION language support: +A and -A syntax highlighting, toolchain manager, library catalog and documentation, Run, Debug, Build and compiler diagnostics.",
+	"version": "1.0.0",
+	"publisher": "ascension",
+	"license": "MIT",
+	"engines": {
+		"vscode": "*"
+	},
+	"main": "./main.js",
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"contributes": {
+		"languages": [
+			{
+				"id": "plus-a",
+				"aliases": [
+					"+A",
+					"ASCENSION +A"
+				],
+				"extensions": [
+					".pa"
+				],
+				"configuration": "./language-configuration-plus-a.json"
+			},
+			{
+				"id": "minus-a",
+				"aliases": [
+					"-A",
+					"ASCENSION -A"
+				],
+				"extensions": [
+					".ma"
+				],
+				"configuration": "./language-configuration-minus-a.json"
+			}
+		],
+		"grammars": [
+			{
+				"language": "plus-a",
+				"scopeName": "source.plus-a",
+				"path": "./syntaxes/plus-a.tmLanguage.json"
+			},
+			{
+				"language": "minus-a",
+				"scopeName": "source.minus-a",
+				"path": "./syntaxes/minus-a.tmLanguage.json"
+			}
+		],
+		"commands": [
+			{
+				"command": "ascension.run",
+				"title": "Run",
+				"category": "ASCENSION",
+				"icon": "$(play)"
+			},
+			{
+				"command": "ascension.debug",
+				"title": "Debug",
+				"category": "ASCENSION",
+				"icon": "$(debug-alt)"
+			},
+			{
+				"command": "ascension.build",
+				"title": "Build",
+				"category": "ASCENSION",
+				"icon": "$(tools)"
+			},
+			{
+				"command": "ascension.refresh",
+				"title": "Refresh",
+				"category": "ASCENSION",
+				"icon": "$(refresh)"
+			},
+			{
+				"command": "ascension.install",
+				"title": "Install",
+				"category": "ASCENSION",
+				"icon": "$(cloud-download)"
+			},
+			{
+				"command": "ascension.update",
+				"title": "Update",
+				"category": "ASCENSION",
+				"icon": "$(sync)"
+			},
+			{
+				"command": "ascension.showOutput",
+				"title": "Show Output",
+				"category": "ASCENSION"
+			},
+			{
+				"command": "ascension.disableAutoUpdate",
+				"title": "Turn Off Automatic Updates",
+				"category": "ASCENSION",
+				"icon": "$(check)"
+			},
+			{
+				"command": "ascension.enableAutoUpdate",
+				"title": "Turn On Automatic Updates",
+				"category": "ASCENSION",
+				"icon": "$(circle-slash)"
+			},
+			{
+				"command": "ascension.libraries.read",
+				"title": "Read Library Documentation",
+				"category": "ASCENSION",
+				"icon": "$(book)"
+			},
+			{
+				"command": "ascension.libraries.refresh",
+				"title": "Refresh Libraries",
+				"category": "ASCENSION",
+				"icon": "$(refresh)"
+			}
+		],
+		"menus": {
+			"editor/title": [
+				{
+					"command": "ascension.run",
+					"when": "resourceExtname == .pa || resourceExtname == .ma",
+					"group": "navigation@1"
+				},
+				{
+					"command": "ascension.debug",
+					"when": "resourceExtname == .pa || resourceExtname == .ma",
+					"group": "navigation@2"
+				},
+				{
+					"command": "ascension.build",
+					"when": "resourceExtname == .pa || resourceExtname == .ma",
+					"group": "navigation@3"
+				}
+			],
+			"view/title": [
+				{
+					"command": "ascension.libraries.refresh",
+					"when": "view == ascension.libraries.view",
+					"group": "navigation"
+				},
+				{
+					"command": "ascension.refresh",
+					"when": "view == ascension.languages",
+					"group": "navigation"
+				},
+				{
+					"command": "ascension.disableAutoUpdate",
+					"when": "view == ascension.languages && ascension.autoUpdateEnabled",
+					"group": "navigation@2"
+				},
+				{
+					"command": "ascension.enableAutoUpdate",
+					"when": "view == ascension.languages && !ascension.autoUpdateEnabled",
+					"group": "navigation@2"
+				}
+			],
+			"view/item/context": [
+				{
+					"command": "ascension.install",
+					"when": "view == ascension.languages && viewItem == ascension.missing",
+					"group": "inline"
+				},
+				{
+					"command": "ascension.update",
+					"when": "view == ascension.languages && viewItem == ascension.outdated",
+					"group": "inline"
+				}
+			],
+			"commandPalette": [
+				{
+					"command": "ascension.install",
+					"when": "false"
+				},
+				{
+					"command": "ascension.update",
+					"when": "false"
+				},
+				{
+					"command": "ascension.libraries.read",
+					"when": "false"
+				}
+			]
+		},
+		"viewsContainers": {
+			"activitybar": [
+				{
+					"id": "libraries",
+					"title": "Libraries",
+					"icon": "resources/library.svg"
+				},
+				{
+					"id": "ascension",
+					"title": "ASCENSION",
+					"icon": "resources/ascension.svg"
+				}
+			],
+			"panel": [
+				{
+					"id": "ascension-explicit",
+					"title": "Explicit",
+					"icon": "resources/ascension.svg"
+				}
+			]
+		},
+		"views": {
+			"libraries": [
+				{
+					"id": "ascension.libraries.view",
+					"name": "Libraries",
+					"type": "webview"
+				}
+			],
+			"ascension": [
+				{
+					"id": "ascension.languages",
+					"name": "Language Manager"
+				}
+			],
+			"ascension-explicit": [
+				{
+					"id": "ascension.explicit",
+					"name": "Explicit",
+					"type": "webview"
+				}
+			]
+		},
+		"configuration": {
+			"title": "ASCENSION",
+			"properties": {
+				"ascension.plusA.edition": {
+					"type": "string",
+					"enum": [
+						"core",
+						"foundation"
+					],
+					"enumDescriptions": [
+						"+A Core Edition",
+						"+A Foundation Edition"
+					],
+					"default": "core",
+					"description": "+A edition used by Run, Debug and Build for .pa files."
+				},
+				"ascension.minusA.edition": {
+					"type": "string",
+					"enum": [
+						"core",
+						"foundation"
+					],
+					"enumDescriptions": [
+						"-A Core Edition",
+						"-A Foundation Edition"
+					],
+					"default": "core",
+					"description": "-A edition used by Run, Debug and Build for .ma files."
+				},
+				"ascension.autoUpdate": {
+					"type": "boolean",
+					"default": true,
+					"description": "Check the four ASCENSION repositories for new toolchain versions at startup and periodically, and install available updates automatically."
+				}
+			}
+		}
+	}
+}

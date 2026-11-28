@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop">
+	<id>@@NAME@@.desktop</id>
+	<metadata_license>@@LICENSE@@</metadata_license>
+	<project_license>@@LICENSE@@</project_license>
+	<name>@@NAME_LONG@@</name>
+	<url type="homepage">https://github.com/microsoft/vscode</url>
+	<summary>ASCENSION IDE. Editor for the ASCENSION language family.</summary>
+	<description>
+		<p>ASCENSION IDE is a code editor for the ASCENSION language family: +A (Core and Foundation editions) and -A (Core and Foundation editions), with a language manager, Run, Debug and Build actions and compiler diagnostics.</p>
+	</description>
+	</component>

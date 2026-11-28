@@ -1,0 +1,106 @@
+/*---------------------------------------------------------------------------------------------
+ *  ASCENSION IDE — visual refresh
+ *
+ *  A small, dependency free layer on top of the workbench styles: subtle rounding
+ *  (5-6px) and a few polished surfaces. Everything else stays Code - OSS so the
+ *  familiar layout and interactions are untouched.
+ *--------------------------------------------------------------------------------------------*/
+
+.monaco-workbench {
+	--ascension-radius: 6px;
+	--ascension-radius-small: 5px;
+}
+
+/* Editor tabs */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab {
+	border-radius: var(--ascension-radius-small) var(--ascension-radius-small) 0 0;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active {
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+/* Breadcrumbs sit directly under the tabs, keep them visually connected */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .breadcrumbs-control {
+	border-radius: 0;
+}
+
+/* Widgets, menus, quick input, notifications */
+.monaco-workbench .context-view .monaco-menu,
+.monaco-workbench .context-view .monaco-menu-container,
+.monaco-workbench .quick-input-widget,
+.monaco-workbench .monaco-dialog-box,
+.monaco-workbench .notifications-center,
+.monaco-workbench .notification-toast {
+	border-radius: var(--ascension-radius);
+	overflow: hidden;
+}
+
+.monaco-workbench .suggest-widget,
+.monaco-workbench .parameter-hints-widget,
+.monaco-workbench .monaco-hover,
+.monaco-workbench .find-widget,
+.monaco-workbench .monaco-editor .overflow-guard {
+	border-radius: var(--ascension-radius);
+}
+
+/* Buttons, inputs, dropdowns, badges */
+.monaco-workbench .monaco-button,
+.monaco-workbench .monaco-text-button,
+.monaco-workbench .monaco-button-dropdown > .monaco-button,
+.monaco-workbench .monaco-inputbox,
+.monaco-workbench .monaco-select-box,
+.monaco-workbench .monaco-select-box-dropdown-container > .select-box-details-pane,
+.monaco-workbench .badge-content,
+.monaco-workbench .monaco-action-bar .actions-container .action-item .badge {
+	border-radius: var(--ascension-radius-small);
+}
+
+.monaco-workbench .monaco-progress-container {
+	border-radius: var(--ascension-radius-small);
+	overflow: hidden;
+}
+
+/* Lists, trees, side bar sections and panel headers */
+.monaco-workbench .monaco-list-row {
+	border-radius: var(--ascension-radius-small);
+}
+
+.monaco-workbench .pane-body .pane-header,
+.monaco-workbench .part.sidebar .composite.title .title-actions .action-label,
+.monaco-workbench .part.panel .pane-header,
+.monaco-workbench .part.panel .composite.title .title-actions .action-label {
+	border-radius: var(--ascension-radius-small);
+}
+
+.monaco-workbench .part.sidebar > .title,
+.monaco-workbench .part.panel > .title {
+	padding-left: 8px;
+	padding-right: 8px;
+}
+
+/* Activity bar items */
+.monaco-workbench .activitybar > .content .monaco-action-bar .action-item .action-label,
+.monaco-workbench .activitybar > .content .monaco-action-bar .action-item .action-label:not(.codicon) {
+	border-radius: var(--ascension-radius-small);
+}
+
+.monaco-workbench .activitybar > .content .monaco-action-bar.vertical .action-item .action-label.codicon {
+	border-radius: var(--ascension-radius-small);
+}
+
+/* Scrollbars and split view sashes stay square on purpose: they are hit targets. */
+.monaco-workbench .monaco-sash {
+	border-radius: 0;
+}
+
+/* Terminal */
+.monaco-workbench .pane-body.integrated-terminal .terminal-wrapper,
+.monaco-workbench .terminal-tabs-entry {
+	border-radius: 0;
+}
+
+.monaco-workbench .terminal-group > .terminal-tabs-entry .monaco-list-row {
+	border-radius: 0;
+}

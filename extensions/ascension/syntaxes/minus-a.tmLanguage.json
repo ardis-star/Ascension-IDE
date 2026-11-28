@@ -1,0 +1,148 @@
+{
+  "name": "-A",
+  "scopeName": "source.minus-a",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#declaration-keyword" },
+    { "include": "#keyword" },
+    { "include": "#namespace" },
+    { "include": "#builtin" },
+    { "include": "#literal" },
+    { "include": "#type" },
+    { "include": "#number" },
+    { "include": "#operator" },
+    { "include": "#call" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        {
+          "match": "//.*$",
+          "name": "comment.line.double-slash.minus-a"
+        },
+        {
+          "begin": "/\\*",
+          "end": "\\*/",
+          "name": "comment.block.minus-a"
+        }
+      ]
+    },
+    "declaration-keyword": {
+      "patterns": [
+        {
+          "match": "\\b(block|reuse)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "storage.type.declaration.minus-a" },
+            "2": { "name": "entity.name.function.minus-a" }
+          }
+        },
+        {
+          "match": "\\b(struct|enum|trait|impl)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "storage.type.declaration.minus-a" },
+            "2": { "name": "entity.name.type.minus-a" }
+          }
+        }
+      ]
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "\\b(import|module|pub|for|fail|return|set|setc|when|else|anyelse|loop|while|then|each|insert|remove|aout|and|on|off|self)\\b",
+          "name": "keyword.control.minus-a"
+        },
+        {
+          "match": "\\bA\\b",
+          "name": "constant.language.evaluation-marker.minus-a"
+        }
+      ]
+    },
+    "namespace": {
+      "patterns": [
+        {
+          "match": "\\b(?:import|module)\\s+([A-Za-z_][A-Za-z0-9_.]*)",
+          "captures": {
+            "1": { "name": "entity.name.namespace.minus-a" }
+          }
+        }
+      ]
+    },
+    "builtin": {
+      "patterns": [
+        {
+          "match": "@[a-z_][A-Za-z0-9_]*",
+          "name": "support.function.builtin.minus-a"
+        }
+      ]
+    },
+    "call": {
+      "patterns": [
+        {
+          "match": "\\b([a-z_][A-Za-z0-9_]*)(?=\\s*\\()",
+          "captures": {
+            "1": { "name": "entity.name.function.call.minus-a" }
+          }
+        }
+      ]
+    },
+    "literal": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "end": "\"",
+          "name": "string.quoted.double.minus-a",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.minus-a"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'",
+          "name": "string.quoted.single.minus-a",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.minus-a"
+            }
+          ]
+        }
+      ]
+    },
+    "type": {
+      "patterns": [
+        {
+          "match": "\\b[A-Z][A-Za-z0-9_]*\\b",
+          "name": "entity.name.type.minus-a"
+        }
+      ]
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "\\b[0-9]+(?:\\.[0-9]+)?\\b",
+          "name": "constant.numeric.minus-a"
+        }
+      ]
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "==|!=|<=|>=|<|>|=|\\+|-|\\*|/|&|\\||!",
+          "name": "keyword.operator.minus-a"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "[{}()\\[\\],:]",
+          "name": "punctuation.minus-a"
+        }
+      ]
+    }
+  }
+}
